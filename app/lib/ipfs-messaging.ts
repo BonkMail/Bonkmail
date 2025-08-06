@@ -26,9 +26,9 @@ export class IPFSMessagingService {
     "https://dweb.link/ipfs/",
   ]
 
-  private readonly PINATA_CREDENTIALS_KEY = "solchat_pinata_credentials"
-  private readonly MESSAGE_POINTERS_KEY = "solchat_message_pointers"
-  private readonly LAST_SYNC_KEY = "solchat_last_sync"
+  private readonly PINATA_CREDENTIALS_KEY = "bonkmail_pinata_credentials"
+  private readonly MESSAGE_POINTERS_KEY = "bonkmail_message_pointers"
+  private readonly LAST_SYNC_KEY = "bonkmail_last_sync"
 
   // Local cache of message pointers (CID -> MessagePointer)
   private messagePointers: Map<string, MessagePointer> = new Map()
@@ -145,7 +145,7 @@ export class IPFSMessagingService {
         ...message,
         nonce: Math.random().toString(36).substr(2, 9),
         timestamp: message.timestamp || Date.now(),
-        type: "solchat_message",
+        type: "bonkmail_message",
         version: "1.0",
       }
 
@@ -178,9 +178,9 @@ export class IPFSMessagingService {
     try {
       // Create simplified metadata with only essential key-values (max 10)
       const metadata = {
-        name: `SolChat_${Date.now()}`,
+        name: `bonkmail_${Date.now()}`,
         keyvalues: {
-          app: "solchat",
+          app: "bonkmail",
           type: "message",
           from: message.from,
           to: message.to,
@@ -267,10 +267,10 @@ export class IPFSMessagingService {
       const messages: IPFSMessage[] = []
       const newPointers: MessagePointer[] = []
 
-      // Get all SolChat pins from Pinata using pinList
-      const allPins = await this.getAllSolChatPins(credentials, walletAddress)
+      // Get all bonkmail pins from Pinata using pinList
+      const allPins = await this.getAllbonkmailPins(credentials, walletAddress)
 
-     // console.log(`📋 Found ${allPins.length} SolChat pins involving this wallet`)
+     // console.log(`📋 Found ${allPins.length} bonkmail pins involving this wallet`)
 
       // Process each pin
       for (const pin of allPins) {
@@ -361,30 +361,30 @@ export class IPFSMessagingService {
       const data = await response.json()
       //  console.log(`📋 Retrieved ${data.rows?.length || 0} total pins from Pinata`)
 
-      // Filter pins to only include SolChat messages
-      const solchatPins = (data.rows || []).filter((pin: any) => {
+      // Filter pins to only include bonkmail messages
+      const bonkmailPins = (data.rows || []).filter((pin: any) => {
         const metadata = pin.metadata?.keyvalues
         if (!metadata) return false
 
-        // Must be a SolChat message
-        if (metadata.app !== "solchat" || metadata.type !== "message") return false
+        // Must be a bonkmail message
+        if (metadata.app !== "bonkmail" || metadata.type !== "message") return false
 
         // Check if this message involves the target wallet
         const targetWallet = keyvalues.sender?.value || keyvalues.receiver?.value
-        if (!targetWallet) return true // If no specific wallet filter, include all SolChat messages
+        if (!targetWallet) return true // If no specific wallet filter, include all bonkmail messages
 
         return metadata.from === targetWallet || metadata.to === targetWallet
       })
 
-      // console.log(`🎯 Found ${solchatPins.length} SolChat messages after filtering`)
-      return solchatPins
+      // console.log(`🎯 Found ${bonkmailPins.length} bonkmail messages after filtering`)
+      return bonkmailPins
     } catch (error) {
       // console.error("Pinata pinList failed:", error)
       return []
     }
   }
 
-  private async getAllSolChatPins(credentials: any, walletAddress: string): Promise<any[]> {
+  private async getAllbonkmailPins(credentials: any, walletAddress: string): Promise<any[]> {
     try {
       let allPins: any[] = []
       let pageOffset = 0
@@ -420,13 +420,13 @@ export class IPFSMessagingService {
 
           //  console.log(`📄 Retrieved page ${pageOffset / pageLimit + 1}: ${pins.length} pins`)
 
-          // Filter for SolChat messages involving this wallet
+          // Filter for bonkmail messages involving this wallet
           const relevantPins = pins.filter((pin: any) => {
             const metadata = pin.metadata?.keyvalues
             if (!metadata) return false
 
-            // Must be a SolChat message
-            if (metadata.app !== "solchat" || metadata.type !== "message") return false
+            // Must be a bonkmail message
+            if (metadata.app !== "bonkmail" || metadata.type !== "message") return false
 
             // Must involve this wallet address
             return metadata.from === walletAddress || metadata.to === walletAddress
@@ -454,10 +454,10 @@ export class IPFSMessagingService {
         }
       }
 
-      // console.log(`📊 Total relevant SolChat pins found: ${allPins.length}`)
+      // console.log(`📊 Total relevant bonkmail pins found: ${allPins.length}`)
       return allPins
     } catch (error) {
-      // console.error("Failed to get all SolChat pins:", error)
+      // console.error("Failed to get all bonkmail pins:", error)
       // Fallback to alternative discovery
       return this.discoverMessagesAlternative(walletAddress)
     }
@@ -480,7 +480,7 @@ export class IPFSMessagingService {
         ipfs_pin_hash: msg.id,
         metadata: {
           keyvalues: {
-            app: "solchat",
+            app: "bonkmail",
             type: "message",
             from: msg.from,
             to: msg.to,
@@ -501,7 +501,7 @@ export class IPFSMessagingService {
               ipfs_pin_hash: cid,
               metadata: {
                 keyvalues: {
-                  app: "solchat",
+                  app: "bonkmail",
                   type: "message",
                   from: message.from,
                   to: message.to,

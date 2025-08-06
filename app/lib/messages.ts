@@ -35,8 +35,8 @@ export interface GroupMessage {
 }
 
 export class MessageService {
-  private readonly STORAGE_KEY_PREFIX = "solchat_messages_"
-  private readonly UNREAD_KEY_PREFIX = "solchat_unread_"
+  private readonly STORAGE_KEY_PREFIX = "bonkmail_messages_"
+  private readonly UNREAD_KEY_PREFIX = "bonkmail_unread_"
 
   async getMessages(walletAddress: string): Promise<Message[]> {
     try {

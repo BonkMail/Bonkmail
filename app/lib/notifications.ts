@@ -76,7 +76,7 @@ export class NotificationService {
         body: options.body,
         icon: options.icon || "/icon-192.png",
         badge: options.badge || "/icon-192.png",
-        tag: options.tag || "solchat-message",
+        tag: options.tag || "bonkmail-message",
         data: options.data,
         requireInteraction: options.requireInteraction || false,
         silent: false,

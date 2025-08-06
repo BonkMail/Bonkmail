@@ -1,6 +1,6 @@
 {
-  "name": "SolChat - Decentralized Messaging",
-  "short_name": "SolChat",
+  "name": "bonkmail - Decentralized Messaging",
+  "short_name": "bonkmail",
   "description": "A fully decentralized messaging platform with end-to-end encryption on Solana",
   "start_url": "/",
   "display": "standalone",

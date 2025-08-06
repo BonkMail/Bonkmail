@@ -20,7 +20,7 @@ export class StorageManager {
   private currentStorage: StorageType = "local"
   private pollingInterval: NodeJS.Timeout | null = null
   private readonly POLLING_DELAY = 15000 // 15 seconds
-  private readonly STORAGE_PREFERENCE_KEY = "solchat_storage_preference"
+  private readonly STORAGE_PREFERENCE_KEY = "bonkmail_storage_preference"
   private onNewMessagesCallback: ((messages: Message[]) => void) | null = null
 
   private constructor() {
@@ -168,7 +168,7 @@ export class StorageManager {
     const stats: StorageStats[] = []
 
     // Local storage stats
-    const localMessages = JSON.parse(localStorage.getItem("solchat_messages") || "[]")
+    const localMessages = JSON.parse(localStorage.getItem("bonkmail_messages") || "[]")
     stats.push({
       type: "local",
       messageCount: localMessages.length,

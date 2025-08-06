@@ -149,7 +149,7 @@ export function SettingsView({
       <div className="space-y-6">
         <div className="space-y-2">
           <h2 className="text-3xl font-bold text-white">Settings</h2>
-          <p className="text-gray-400">Configure your SolChat preferences and storage settings</p>
+          <p className="text-gray-400">Configure your Bonkmail preferences and storage settings</p>
         </div>
 
         <Tabs defaultValue="storage" className="space-y-6">

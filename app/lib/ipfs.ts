@@ -6,8 +6,8 @@ export class IPFSService {
     "https://dweb.link/ipfs/",
   ]
   private messageIndex: Map<string, string[]> = new Map() // walletAddress -> [messageHashes]
-  private readonly MESSAGE_INDEX_KEY = "solchat_message_index"
-  private readonly PINATA_CREDENTIALS_KEY = "solchat_pinata_credentials"
+  private readonly MESSAGE_INDEX_KEY = "bonkmail_message_index"
+  private readonly PINATA_CREDENTIALS_KEY = "bonkmail_pinata_credentials"
 
   constructor() {
     this.loadMessageIndex()
@@ -115,7 +115,7 @@ export class IPFSService {
       const messageData = JSON.stringify({
         ...message,
         timestamp: Date.now(),
-        type: "solchat_message",
+        type: "bonkmail_message",
         version: "1.0",
       })
 
@@ -149,9 +149,9 @@ export class IPFSService {
         body: JSON.stringify({
           pinataContent: JSON.parse(data),
           pinataMetadata: {
-            name: `SolChat Message ${Date.now()}`,
+            name: `bonkmail Message ${Date.now()}`,
             keyvalues: {
-              app: "solchat",
+              app: "bonkmail",
               type: "message",
               timestamp: Date.now().toString(),
               version: "1.0",
@@ -188,9 +188,9 @@ export class IPFSService {
       formData.append("file", new Blob([data], { type: "application/json" }), "message.json")
 
       const metadata = JSON.stringify({
-        name: `SolChat Message ${Date.now()}`,
+        name: `bonkmail Message ${Date.now()}`,
         keyvalues: {
-          app: "solchat",
+          app: "bonkmail",
           type: "message",
           timestamp: Date.now().toString(),
           version: "1.0",
@@ -273,7 +273,7 @@ export class IPFSService {
           timeout: 5000,
           headers: {
             Accept: "application/json",
-            "User-Agent": "SolChat/1.0",
+            "User-Agent": "bonkmail/1.0",
           },
         })
 
@@ -396,7 +396,7 @@ export class IPFSService {
     try {
       console.log(`🔍 Searching Pinata for messages to/from ${walletAddress.slice(0, 8)}...`)
 
-      // Search for pins with SolChat metadata
+      // Search for pins with bonkmail metadata
       const response = await fetch("https://api.pinata.cloud/data/pinList?status=pinned&pageLimit=1000", {
         headers: {
           pinata_api_key: credentials.apiKey,
@@ -412,15 +412,15 @@ export class IPFSService {
       const data = await response.json()
       const messages: any[] = []
 
-      // Filter pins that are SolChat messages
-      const solchatPins = data.rows.filter(
-        (pin: any) => pin.metadata?.keyvalues?.app === "solchat" && pin.metadata?.keyvalues?.type === "message",
+      // Filter pins that are bonkmail messages
+      const bonkmailPins = data.rows.filter(
+        (pin: any) => pin.metadata?.keyvalues?.app === "bonkmail" && pin.metadata?.keyvalues?.type === "message",
       )
 
-      console.log(`📋 Found ${solchatPins.length} SolChat pins on Pinata`)
+      console.log(`📋 Found ${bonkmailPins.length} bonkmail pins on Pinata`)
 
       // Retrieve and check each message
-      for (const pin of solchatPins) {
+      for (const pin of bonkmailPins) {
         try {
           const message = await this.retrieveMessage(pin.ipfs_pin_hash)
 

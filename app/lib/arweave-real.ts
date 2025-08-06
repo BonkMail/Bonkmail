@@ -77,7 +77,7 @@ export class RealArweaveService {
 
       // Add tags for better indexing
       try {
-        transaction.addTag("App-Name", "SolChat")
+        transaction.addTag("App-Name", "bonkmail")
         transaction.addTag("Content-Type", "application/json")
         transaction.addTag("Message-Type", "direct")
         transaction.addTag("From", message.from)
@@ -177,7 +177,7 @@ export class RealArweaveService {
 
       // Add tags for better indexing
       try {
-        transaction.addTag("App-Name", "SolChat")
+        transaction.addTag("App-Name", "bonkmail")
         transaction.addTag("Content-Type", "application/json")
         transaction.addTag("Message-Type", "group")
         transaction.addTag("Group-ID", message.groupId)
@@ -262,7 +262,7 @@ export class RealArweaveService {
         expr1: {
           op: "equals",
           expr1: "App-Name",
-          expr2: "SolChat",
+          expr2: "bonkmail",
         },
         expr2: {
           op: "or",
@@ -309,7 +309,7 @@ export class RealArweaveService {
         expr1: {
           op: "equals",
           expr1: "App-Name",
-          expr2: "SolChat",
+          expr2: "bonkmail",
         },
         expr2: {
           op: "and",

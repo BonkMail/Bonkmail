@@ -29,7 +29,7 @@ export class OfflineSyncService {
 
   private loadPendingMessages(): void {
     try {
-      const stored = localStorage.getItem("solchat_pending_messages")
+      const stored = localStorage.getItem("bonkmail_pending_messages")
       if (stored) {
         const messages = JSON.parse(stored)
         this.pendingMessages = new Map(Object.entries(messages))
@@ -42,7 +42,7 @@ export class OfflineSyncService {
   private savePendingMessages(): void {
     try {
       const messages = Object.fromEntries(this.pendingMessages)
-      localStorage.setItem("solchat_pending_messages", JSON.stringify(messages))
+      localStorage.setItem("bonkmail_pending_messages", JSON.stringify(messages))
     } catch (error) {
       console.error("Failed to save pending messages:", error)
     }

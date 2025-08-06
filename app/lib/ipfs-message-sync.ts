@@ -27,7 +27,7 @@ export class MessageSyncManager {
   private readonly SYNC_INTERVAL = 10000 // 10 seconds
   private readonly MAX_RETRIES = 3
   private readonly BATCH_SIZE = 10
-  private readonly CACHE_KEY = "solchat_sync_index"
+  private readonly CACHE_KEY = "bonkmail_sync_index"
   private readonly RATE_LIMIT_DELAY = 1000 // 1 second between API calls
 
   private chatIndex: ChatIndex
@@ -103,7 +103,7 @@ export class MessageSyncManager {
         // Messages TO this wallet
         {
           keyvalues: {
-            app: { value: "solchat", op: "eq" },
+            app: { value: "bonkmail", op: "eq" },
             type: { value: "message", op: "eq" },
             to: { value: this.chatIndex.walletAddress, op: "eq" },
           },
@@ -111,7 +111,7 @@ export class MessageSyncManager {
         // Messages FROM this wallet
         {
           keyvalues: {
-            app: { value: "solchat", op: "eq" },
+            app: { value: "bonkmail", op: "eq" },
             type: { value: "message", op: "eq" },
             from: { value: this.chatIndex.walletAddress, op: "eq" },
           },

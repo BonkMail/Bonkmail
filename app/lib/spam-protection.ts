@@ -53,7 +53,7 @@ export class SpamProtectionService {
 
   private loadBlockedAddresses(): void {
     try {
-      const stored = localStorage.getItem("solchat_blocked_addresses")
+      const stored = localStorage.getItem("bonkmail_blocked_addresses")
       if (stored) {
         const addresses = JSON.parse(stored)
         this.blockedAddresses = new Set(addresses)
@@ -66,7 +66,7 @@ export class SpamProtectionService {
   private saveBlockedAddresses(): void {
     try {
       const addresses = Array.from(this.blockedAddresses)
-      localStorage.setItem("solchat_blocked_addresses", JSON.stringify(addresses))
+      localStorage.setItem("bonkmail_blocked_addresses", JSON.stringify(addresses))
     } catch (error) {
       console.error("Failed to save blocked addresses:", error)
     }

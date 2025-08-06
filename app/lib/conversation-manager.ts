@@ -269,7 +269,7 @@ export class ConversationManager {
 
   private getIPFSCredentials() {
     try {
-      const stored = localStorage.getItem("solchat_pinata_credentials")
+      const stored = localStorage.getItem("bonkmail_pinata_credentials")
       if (stored) {
         const parsed = JSON.parse(stored)
         return parsed
