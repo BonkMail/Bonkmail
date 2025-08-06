@@ -47,7 +47,7 @@
 ## 📦 Installation
 
 ```bash 
-git clone [https://github.com/bonkmail-dev/bonkmail.git](https://www.google.com/search?q=https://github.com/BonkMail/bonkmail.git) 
+git clone [https://github.com/BonkMail/Bonkmail.git](https://www.google.com/search?q=https://github.com/BonkMail/Bonkmail.git) 
 cd bonkmail 
 npm install
 
